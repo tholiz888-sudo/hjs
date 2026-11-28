@@ -1,0 +1,10 @@
+{
+  "pages": ["pages/shop/index"],
+  "window": {
+    "navigationBarTitleText": "喜日百货",
+    "navigationBarBackgroundColor": "#fff9ef",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fff9ef"
+  },
+  "style": "v2"
+}

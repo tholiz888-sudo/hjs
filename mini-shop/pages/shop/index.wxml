@@ -1,0 +1,151 @@
+<template name="cards">
+  <view class="grid">
+    <view wx:for="{{items}}" wx:key="id" class="card" bindtap="viewProduct" data-id="{{item.id}}">
+      <view class="product-art {{item.tone}}">{{item.icon}}</view>
+      <view class="card-info">
+        <view class="product-name">{{item.name}}</view>
+        <view class="muted">{{item.spec}} · {{item.stock ? '库存 ' + item.stock : '已售罄'}}</view>
+        <view class="row spread">
+          <text class="price">¥{{item.price}}</text>
+          <button class="add" disabled="{{!item.stock}}" aria-label="加入购物车" catchtap="changeQuantity" data-id="{{item.id}}" data-delta="1">＋</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<view class="page">
+  <block wx:if="{{view === 'home'}}">
+    <view class="hero">
+      <view class="hero-art">🏮</view>
+      <view class="hero-content">
+        <text class="brand">喜日百货</text>
+        <view class="hero-title">给日子添点喜气</view>
+        <view class="hero-copy">节庆装饰 · 礼品包装 · 家居日用</view>
+        <button class="hero-button" bindtap="browse">逛逛商品 →</button>
+      </view>
+    </view>
+    <view class="categories">
+      <button wx:for="{{categories}}" wx:key="name" class="category" bindtap="browse" data-name="{{item.name}}">
+        <text class="category-icon">{{item.icon}}</text>
+        <text>{{item.name}}</text>
+      </button>
+    </view>
+    <view class="row spread section">
+      <text class="heading">店内好物</text>
+      <button class="link" bindtap="browse">全部商品 ›</button>
+    </view>
+    <template is="cards" data="{{items: products}}" />
+  </block>
+
+  <block wx:elif="{{view === 'catalog'}}">
+    <view class="heading section">商品分类</view>
+    <input class="search" placeholder="搜索商品名称、分类或规格" confirm-type="search" value="{{query}}" bindinput="search" />
+    <scroll-view scroll-x class="chips">
+      <button wx:for="{{categories}}" wx:key="name" class="chip {{category === item.name ? 'selected' : ''}}" bindtap="chooseCategory" data-name="{{item.name}}">{{item.name}}</button>
+    </scroll-view>
+    <view class="row spread filters">
+      <view class="muted">{{results.length}} 件商品</view>
+      <view class="row">
+        <button wx:for="{{sorts}}" wx:key="id" class="sort {{sort === item.id ? 'accent' : ''}}" bindtap="chooseSort" data-id="{{item.id}}">{{item.name}}</button>
+      </view>
+    </view>
+    <template wx:if="{{results.length}}" is="cards" data="{{items: results}}" />
+    <view wx:else class="empty">没有找到符合条件的商品</view>
+  </block>
+
+  <block wx:elif="{{view === 'detail' && detail}}">
+    <button class="link back" bindtap="backToTab">‹ 返回商品</button>
+    <view class="detail-art {{detail.tone}}">{{detail.icon}}</view>
+    <view class="panel detail-copy">
+      <view class="muted">{{detail.category}} · {{detail.spec}} · 库存 {{detail.stock}}</view>
+      <view class="heading section">{{detail.name}}</view>
+      <view class="price">¥{{detail.price}}</view>
+      <view class="description">{{detail.description}}</view>
+    </view>
+    <view class="bottom-bar row spread">
+      <button class="secondary" bindtap="openCart">购物车（{{count}}）</button>
+      <button class="primary" disabled="{{!detail.stock}}" bindtap="changeQuantity" data-id="{{detail.id}}" data-delta="1">加入购物车</button>
+    </view>
+  </block>
+
+  <block wx:elif="{{view === 'cart'}}">
+    <view class="heading section">购物车</view>
+    <view wx:if="{{!count}}" class="empty">
+      <view class="empty-icon">🛒</view>
+      <view>购物车还是空的</view>
+      <button class="secondary" bindtap="browse">去挑选商品</button>
+    </view>
+    <view wx:for="{{cartItems}}" wx:key="id" class="panel cart-item row">
+      <view class="thumb {{item.tone}}" bindtap="viewProduct" data-id="{{item.id}}">{{item.icon}}</view>
+      <view class="cart-info">
+        <view class="product-name" bindtap="viewProduct" data-id="{{item.id}}">{{item.name}}</view>
+        <view class="muted">{{item.spec}} · {{item.stock ? '库存 ' + item.stock : '已售罄'}}</view>
+        <view class="row spread">
+          <text class="price">¥{{item.price}}</text>
+          <view class="stepper row">
+            <button aria-label="减少一件" bindtap="changeQuantity" data-id="{{item.id}}" data-delta="-1">−</button>
+            <text>{{item.quantity}}</text>
+            <button aria-label="增加一件" bindtap="changeQuantity" data-id="{{item.id}}" data-delta="1">＋</button>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{count}}" class="panel row spread summary">
+      <view><text class="muted">共 {{count}} 件　</text><text class="price">¥{{total}}</text></view>
+      <button class="primary" bindtap="checkout">模拟下单</button>
+    </view>
+  </block>
+
+  <block wx:elif="{{view === 'checkout'}}">
+    <button class="link back" bindtap="openCart">‹ 返回购物车</button>
+    <view class="heading section">确认订单</view>
+    <view class="panel checkout">
+      <view class="product-name">收货信息</view>
+      <view class="muted">演示订单，请使用测试信息。</view>
+      <label class="field">
+        <text>收货人</text>
+        <input placeholder="例如：测试用户" maxlength="30" value="{{address.name}}" bindinput="enterAddress" data-field="name" />
+      </label>
+      <label class="field">
+        <text>手机号</text>
+        <input type="number" placeholder="请输入 11 位测试手机号" maxlength="11" value="{{address.phone}}" bindinput="enterAddress" data-field="phone" />
+      </label>
+      <label class="field">
+        <text>收货地址</text>
+        <textarea auto-height placeholder="请输入测试收货地址" maxlength="120" value="{{address.address}}" bindinput="enterAddress" data-field="address" />
+      </label>
+    </view>
+    <view class="panel checkout">
+      <view wx:for="{{cartItems}}" wx:key="id" class="row spread order-line">
+        <text>{{item.name}}</text><text>× {{item.quantity}}</text>
+      </view>
+      <view class="row spread checkout-total"><text>共 {{count}} 件</text><text class="price">¥{{total}}</text></view>
+    </view>
+    <view class="bottom-bar row spread">
+      <text class="muted">模拟订单，无需付款</text>
+      <button class="primary" disabled="{{submitting}}" bindtap="submitOrder">提交模拟订单</button>
+    </view>
+  </block>
+
+  <block wx:elif="{{view === 'orders'}}">
+    <view class="heading section">我的订单</view>
+    <view wx:if="{{!orders.length}}" class="empty">暂无模拟订单</view>
+    <view wx:for="{{orders}}" wx:key="id" class="panel order">
+      <view class="row spread muted"><text>{{item.date}}</text><text class="accent">{{item.statusLabel}}</text></view>
+      <view wx:for="{{item.items}}" wx:for-item="line" wx:key="id" class="row spread order-line">
+        <text>{{line.name}}</text><text>× {{line.quantity}}</text>
+      </view>
+      <view wx:if="{{item.shipping}}" class="muted order-line">收货人 {{item.shipping.name}} · {{item.shipping.address}}</view>
+      <view class="row spread checkout-total"><text class="muted">共 {{item.count}} 件</text><text class="price">¥{{item.total}}</text></view>
+      <button wx:if="{{item.status === 'submitted'}}" class="link" data-id="{{item.id}}" bindtap="cancelOrder">取消订单</button>
+    </view>
+  </block>
+</view>
+
+<view wx:if="{{view !== 'detail' && view !== 'checkout'}}" class="bottom-bar navigation">
+  <button wx:for="{{tabs}}" wx:key="id" class="nav-button {{tab === item.id ? 'active' : ''}}" bindtap="switchTab" data-id="{{item.id}}">
+    <view class="nav-icon">{{item.icon}}<text wx:if="{{item.id === 'cart' && count}}" class="badge">{{count}}</text></view>
+    <text>{{item.label}}</text>
+  </button>
+</view>

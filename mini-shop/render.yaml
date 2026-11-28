@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: xiri-shop-preview
+    runtime: static
+    rootDir: mini-shop
+    buildCommand: mkdir -p dist && node preview/server.cjs --html > dist/index.html
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: 24.19.0

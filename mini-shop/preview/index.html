@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>喜日百货 · 商城预览</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f8f1e7; color: #33241d; font: 16px/1.5 system-ui, sans-serif; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; border: 0; color: inherit; background: transparent; }
+button:disabled { opacity: .45; cursor: default; }
+.shell { max-width: 760px; margin: auto; padding: 20px 20px 105px; min-height: 100vh; background: #fffbf4; }
+header, .row, nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+header { margin-bottom: 18px; }
+header strong { font-size: 22px; }
+small, .muted { color: #735c50; }
+.hero { position: relative; overflow: hidden; padding: 26px; border-radius: 24px; color: #fff5e3; background: linear-gradient(125deg,#762621,#a83328 62%,#c75b34); }
+.hero div { position: relative; }
+.hero-art { position: absolute; right: 14px; bottom: -34px; font-size: clamp(100px, 30vw, 205px); opacity: .48; transform: rotate(13deg); }
+.hero h1 { font-size: clamp(30px, 8vw, 48px); margin: 3px 0; }
+.hero p { margin: 8px 0 16px; }
+.primary, .secondary, .hero button, .chip { border-radius: 24px; padding: 8px 15px; font-weight: 650; }
+.primary { color: white; background: #9d3326; }
+.secondary, .chip { background: #f4e7d7; color: #872c22; }
+.hero button { background: #ffddaa; color: #6e241c; }
+.categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 20px 0; text-align: center; }
+.categories button { padding: 0; font-size: 13px; }
+.categories span { display: block; margin: 0 auto 5px; width: 45px; border-radius: 14px; background: #f4e7d7; font-size: 26px; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin: 18px 0; }
+h3 { font-size: 16px; margin: 0 0 5px; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.card, .panel { border: 1px solid #eadbcb; border-radius: 16px; overflow: hidden; background: #fff; }
+.art { display: grid; width: 100%; place-items: center; min-height: 105px; font-size: clamp(55px, 14vw, 92px); }
+.peach { background: #f7dec9; } .gold { background: #f3e4bf; } .rose { background: #f4d9d9; } .sage { background: #e2e9d5; }
+.info, .panel { padding: 13px; }
+.panel { margin: 10px 0; }
+.price, .active, .link { color: #9d3326; font-weight: 700; }
+.price { font-size: 20px; }
+.add { border-radius: 50%; width: 38px; height: 38px; background: #f8e5db; color: #9d3326; font-size: 22px; }
+nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 760px); justify-content: space-around; border-top: 1px solid #eadbcb; background: #fffcf7; padding: 9px 7px calc(9px + env(safe-area-inset-bottom)); text-align: center; }
+nav button { flex: 1; font-size: 13px; }
+nav span { display: block; font-size: 22px; }
+input, textarea { width: 100%; padding: 10px; border: 1px solid #dfcbbb; border-radius: 10px; background: #fffdf9; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+.chip { font-size: 13px; }
+.chip.active { background: #9d3326; color: white; }
+.detail { min-height: 220px; border-radius: 20px; }
+.empty { padding: 50px 0; text-align: center; }
+.line { padding: 9px 0; border-bottom: 1px solid #eadbcb; }
+label { display: block; margin-top: 10px; }
+label input, label textarea { display: block; margin-top: 4px; }
+#notice { position: fixed; bottom: 85px; left: 50%; transform: translateX(-50%); z-index: 2; background: #33241d; color: white; padding: 9px 15px; border-radius: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<main class="shell"><header><strong>喜日百货</strong><small>浏览器体验版</small></header><div id="view"></div></main>
+<nav id="nav" aria-label="商城导航"></nav>
+<div id="notice" role="status" hidden></div>
+<script><!-- preview-scripts --></script>
+</body>
+</html>

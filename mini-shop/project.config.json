@@ -1,0 +1,7 @@
+{
+  "description": "喜日百货微信小程序",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "setting": { "es6": true, "urlCheck": true },
+  "miniprogramRoot": "./"
+}
